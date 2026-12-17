@@ -41,15 +41,16 @@
       group = "root";
       mode = "0400";
     };
-    secrets."copyparty/tysufa" = {
-      owner = "copyparty";
-      group = "copyparty";
-      mode = "0400";
-    };
+    # secrets."copyparty/tysufa" = {
+    #   owner = "copyparty";
+    #   group = "copyparty";
+    #   mode = "0400";
+    # };
     secrets."fireshare-env" = {};
 
     secrets."kavita-token-key" = {};
 
+    secrets."discord_bot_token" = {};
   };
 }
 
