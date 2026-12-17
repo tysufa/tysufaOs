@@ -2,6 +2,7 @@ return {
 	"stevearc/conform.nvim",
 	opts = {
 		formatters_by_ft = {
+			c = { "clang-format" },
 			cpp = { "astyle" },
 			lua = { "stylua" },
 			-- Conform will run multiple formatters sequentially
