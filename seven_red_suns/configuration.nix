@@ -15,6 +15,7 @@
     ./nixos/hardware.nix
     # inputs.noctalia-greeter.nixosModules.default
     ./nixos/virtualisation.nix
+    ./nixos/work.nix
   ];
 
   # Bootloader.
@@ -143,7 +144,7 @@
     # Core fixes for Archipelago (Kivy/Python)
     mtdev
     libGL
-    SDL2 # <--- Fixed the casing here (capitalized)
+    SDL2
 
     # Core fixes for AEXGui (.NET/Avalonia)
     icu
@@ -187,6 +188,8 @@
   };
 
   fonts.packages = with pkgs; [
+    open-sans
+    font-awesome
     jetbrains-mono
     nerd-fonts.jetbrains-mono
   ];
@@ -216,6 +219,7 @@
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
+  networking.firewall.interfaces."virbr0".allowedTCPPorts = [ 24800 ];
   # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;

@@ -7,11 +7,12 @@ specialisation.focus.configuration = {
 
     # Override the module option
     programs.steam.enable = lib.mkForce false;
+  programs.steam.gamescopeSession.enable = false;
 
     # Filter out base packages
     environment.systemPackages = lib.mkForce (
-      lib.filter (pkg: pkg != pkgs.zen-sine) config.environment.systemPackages
+      lib.filter (pkg: lib.getName pkg != "zen-browser-autoconfig") config.environment.systemPackages
     );
-  };
+};
 
 }
