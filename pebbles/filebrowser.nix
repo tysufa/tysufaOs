@@ -1,15 +1,13 @@
-{pkgs, config, lib, ...}:
+{ pkgs, config, lib, ... }:
 let
-  yaml = pkgs.format.yaml {};
+  yaml = pkgs.formats.yaml { };
 
   configFile = yaml.generate "filebrowser-quantum.yaml" {
-
     server = {
-      port = 8001;
-      listen = "127.0.0.1";
-      baseUrl = "/";
-      dataBase = "/mnt/storage/filebrowser/filebrowser.db"
       cacheDir = "/mnt/storage/filebrowser";
+      database = {
+        path = "/mnt/storage/filebrowser/filebrowser.sqlite";
+      };
       sources = [
         {
           name = "files";
@@ -17,12 +15,18 @@ let
           config.defaultEnabled = true;
         }
       ];
-    }
-    auth = {
-      adminUsername = "admin";
-      methods.password.enabled = true;
     };
-  }
+    http = {
+      port = 8001;
+    };
+    auth = {
+      adminUsername = "tysufa";
+      adminPassword = "tempo";
+      methods.password = {
+        enabled = true;
+      };
+    };
+  };
 in
 {
   users.users.filebrowser-quantum = {
@@ -49,9 +53,16 @@ in
 
       # Hardening (grant write access only to your configured sources)
       ProtectSystem = "strict";
-      ProtectHome = true;
-      ReadWritePaths = [ "/mnt/storage/shared" ];
+      ProtectHome = "read-only";
+      ReadWritePaths = [
+        "/mnt/storage/shared"
+        "/mnt/storage/filebrowser"
+      ];
       NoNewPrivileges = true;
+
+      Environment = [
+        "FILEBROWSER_ADMIN_PASSWORD=tempo"
+      ];
     };
   };
 }
