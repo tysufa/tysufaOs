@@ -169,6 +169,9 @@ zellij() {
 
 export PATH="/home/tysufa/.local/bin:$PATH"
 export PATH="/home/tysufa/.cargo/bin:$PATH"
+
+export SOPS_AGE_KEY_FILE="/home/tysufa/.keys/age/keys.txt"
+
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 # Shell integrations
 # eval "$(oh-my-posh init zsh --config ~/tysufaOs/moon/ohmyposh/zen.toml)"
