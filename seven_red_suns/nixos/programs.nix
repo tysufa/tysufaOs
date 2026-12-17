@@ -92,6 +92,16 @@ in {
   programs.appimage.enable = true;
   programs.nix-ld.enable = true;
 
+  programs.obs-studio = {
+    enable = true;
+
+    plugins = with pkgs.obs-studio-plugins; [
+      obs-pipewire-audio-capture
+      obs-vaapi
+    ];
+
+  };
+
   environment.systemPackages = with pkgs; [
     # shells
     # inputs.caelestia-shell.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -138,7 +148,6 @@ in {
 
     # -- standard GUI, graphical desktop apps --
     drawy # kde excalidraw equivalent (but as a desktop app)
-    obs-studio
     rclone-ui
     opencloud-desktop-shell-integration-dolphin
     opencloud-desktop
@@ -154,6 +163,7 @@ in {
     })
     kdePackages.qt6ct
     kdePackages.partitionmanager
+    kdePackages.filelight
     krita
     nwg-look
     adw-gtk3
