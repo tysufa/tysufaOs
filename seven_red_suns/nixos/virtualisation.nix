@@ -36,6 +36,10 @@ in
 
   };
 
+  environment.systemPackages = with pkgs; [
+    input-leap
+  ];
+
   # 3. Enable Libvirt, QEMU, OVMF (UEFI), and swtpm (for Windows 11 TPM 2.0)
   virtualisation.libvirtd = {
     enable = true;
@@ -45,6 +49,15 @@ in
       package = pkgs.qemu_kvm;
       runAsRoot = true;
       swtpm.enable = true;
+
+      verbatimConfig = ''
+        cgroup_device_acl = [
+          "/dev/null", "/dev/full", "/dev/zero",
+          "/dev/random", "/dev/urandom",
+          "/dev/ptmx", "/dev/kvm", "/dev/rtc", "/dev/hpet",
+          "/dev/input/by-id/*", "/dev/input/by-path/*", "/dev/input/event*"
+        ]
+      '';
     };
   };
 
