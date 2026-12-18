@@ -27,7 +27,7 @@ if [[ -n "$KITTY_INSTALLATION_DIR" ]]; then
   unfunction kitty-integration
 fi
 
-
+export ZSH_COMPDUMP=$ZSH/cache/.zcompdump-$HOST
 source "${ZINIT_HOME}/zinit.zsh"
 
 # Add in zsh plugins
