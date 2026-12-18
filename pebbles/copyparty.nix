@@ -5,7 +5,9 @@
     ];
 
     services.copyparty = {
-	enable = true;
+	enable = false;
+
+	
 
 	# package = pkgs.copyparty.override {
 	#    	  extraPackages = [ pkgs.ffmepg_full ];    	
@@ -16,6 +18,7 @@
 	group = "copyparty"; 
 
 	settings = {
+	    shr = "/Share";
 	    i = "0.0.0.0";
 	    # use lists to set multiple values
 	    p = [ 3210 ];

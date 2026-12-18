@@ -26,6 +26,7 @@
         ./backups.nix
         ./fireshare.nix
         ./nginx.nix
+        ./filebrowser.nix
 
 	inputs.copyparty.nixosModules.default
         ({ pkgs, ... }: {
@@ -34,9 +35,10 @@
           # (optional) install the package globally
           environment.systemPackages = [ pkgs.copyparty ];
           # configure the copyparty module
-          services.copyparty.enable = true;
+          services.copyparty.enable = false;
         })
 	./copyparty.nix
+        ./discord_bot/discord_bot.nix
       ];
     };
   };

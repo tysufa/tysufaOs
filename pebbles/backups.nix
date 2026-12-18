@@ -39,23 +39,24 @@ systemd.services.restic-external-backup = {
   after = [ "local-fs.target" ];
 
   path = [ pkgs.util-linux pkgs.restic ]; # needed in order to use mount, wall and restic (since they are not in $PATH by default)
-  
+
   serviceConfig = {
     Type = "oneshot";
-    # Run as root so it has permissions to mount/unmount and read all source files
     User = "root"; 
-    
+
     ExecStart = "${pkgs.writeShellScript "restic-external-backup-handler" ''
-        # terminate immediately on error
         set -e
         MNT_DIR="/mnt/offline-backup/"
+        LOG_FILE="/var/log/restic-backup.log"
+
+        # Direct stdout and stderr through ts timestamping into tee
+        exec > >(${pkgs.moreutils}/bin/ts '[%Y-%m-%d %H:%M:%S]' | tee -a "$LOG_FILE") 2>&1
 
         cleanup() {
           echo "Safely unmounting backup drive..."
           umount "$MNT_DIR" || true 
           echo "⚠️ RESTIC BACKUP IS COMPLETE. You can safely unplug the HDD now." | wall
         }
-        # call cleanup if there is an error in the middle of the backup
         trap cleanup EXIT
 
         echo "External drive detected. Mounting..."
@@ -69,6 +70,6 @@ systemd.services.restic-external-backup = {
 
         echo "Backup process finished cleanly."
       ''}";
+    };
   };
-};
 }

@@ -48,20 +48,58 @@ in
       # PUBLIC SERVICES (Accessible to anyone via Cloudflare Tunnel)
       # -------------------------------------------------------------------
       "tysufa.com" = {
+        root = "/srv/arcalis/_site";
+
+        extraConfig = ''
+          error_page 404 /404.html;
+        '';
+
         locations."/" = {
-          proxyPass = "http://127.0.0.1:3000"; # Your blog/portfolio app port
+          tryFiles = "$uri $uri/ =404";
+        };
+      };
+
+      "shared.tysufa.com" = {
+        useACMEHost = "tysufa.com";
+        addSSL = true; # Keeps HTTP port 80 open for cloudflared AND HTTPS 443 for Tailscale
+        extraConfig = ''
+            large_client_header_buffers 4 32k;
+        '';
+
+        locations."/" = {
+          proxyPass = "http://127.0.0.1:8001";
+          proxyWebsockets = true;
+          extraConfig = ''
+            # Do NOT repeat Host or X-Forwarded-* here; NixOS recommendedProxySettings adds them
+            client_max_body_size 0;
+            proxy_buffering off;
+          '';
         };
       };
 
       "blog.tysufa.com" = {
         locations."/" = {
-          proxyPass = "http://127.0.0.1:3000";
+          proxyPass = "http://127.0.0.1:8001";
         };
       };
 
       # -------------------------------------------------------------------
       # PRIVATE SERVICES (Restricted to LAN & Tailscale only)
       # -------------------------------------------------------------------
+
+      "cloud.tysufa.com" = {
+        useACMEHost = "tysufa.com";
+        forceSSL = true;
+        locations."/" = {
+          proxyPass = "http://127.0.0.1:9200";
+          proxyWebsockets = true;
+        };
+        # proxyWebsockets = true;
+        extraConfig = ''
+          proxy_set_header Host $host;
+        '';
+      };
+
       "webdav.tysufa.com" = {
         extraConfig = privateAccessControl;
         useACMEHost = "tysufa.com";
